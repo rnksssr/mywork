@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#62b0f2">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="คู่มือ">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>คู่มือการทำงาน</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
@@ -36,15 +42,16 @@ label.l{display:block;font-weight:500;margin:14px 0 6px;font-size:14px;color:var
 .in{width:100%;padding:12px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--in);outline:0;transition:box-shadow .2s,border-color .2s}
 .in:focus{border-color:var(--pr);box-shadow:0 0 0 4px var(--bd),0 0 18px rgba(98,180,246,.35)}
 textarea.in{min-height:96px;resize:vertical}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.logo svg{width:56%;height:56%;stroke-width:1.6}.bx svg{width:14px;height:14px;stroke-width:3}.ib svg{width:22px;height:22px}.dl svg{width:20px;height:20px}
 /* auth */
 #au{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
 .ac{width:100%;max-width:400px;padding:28px 22px;animation:up .6s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{opacity:0;transform:translateY(24px)}}
-.logo{width:68px;height:68px;margin:0 auto 12px;border-radius:22px;display:grid;place-items:center;font-size:32px;background:linear-gradient(135deg,var(--pr),var(--pr2));box-shadow:0 0 0 6px var(--bd),0 10px 30px rgba(46,147,239,.5);animation:pu 3s ease-in-out infinite}
+.logo{width:68px;height:68px;margin:0 auto 12px;border-radius:22px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--pr),var(--pr2));box-shadow:0 0 0 6px var(--bd),0 10px 30px rgba(46,147,239,.5);animation:pu 3s ease-in-out infinite}
 @keyframes pu{50%{box-shadow:0 0 0 12px transparent,0 10px 36px rgba(98,180,246,.7)}}
 .ac h1{margin:0;text-align:center;font-size:22px}
 .ac p.s{margin:4px 0 8px;text-align:center;color:var(--mu);font-size:14px}
-.pw{position:relative}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:18px;padding:6px 10px;cursor:pointer}
+.pw{position:relative}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--mu);padding:8px 10px;cursor:pointer;display:grid}
 .ck{display:flex;align-items:center;gap:10px;margin-top:14px;cursor:pointer;user-select:none;font-size:14px}
 .ck input{display:none}
 .bx{width:22px;height:22px;border-radius:7px;border:2px solid var(--pr);display:grid;place-items:center;transition:.2s;color:transparent;font-size:14px}
@@ -61,25 +68,25 @@ header b{font-size:17px;flex:1}
 #dr{position:fixed;top:0;bottom:0;left:0;width:min(300px,84vw);z-index:50;transform:translateX(-105%);transition:transform .4s cubic-bezier(.2,.8,.2,1);padding:calc(18px + env(safe-area-inset-top,0px)) 14px 18px;display:flex;flex-direction:column;border-radius:0 24px 24px 0;background:var(--glass)}
 #dr.on{transform:none}
 .dh{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;margin-bottom:18px}
-.dh .logo{width:40px;height:40px;font-size:20px;margin:0;border-radius:13px;animation:none;box-shadow:0 4px 14px rgba(46,147,239,.5)}
-.gp{font-size:13px;color:var(--mu);margin:8px 8px 6px;font-weight:500}
+.dh .logo{width:40px;height:40px;margin:0;border-radius:13px;animation:none;box-shadow:0 4px 14px rgba(46,147,239,.5)}
+.gt{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:10px 12px;border-radius:12px;font-size:13px;font-weight:500;color:var(--mu);text-align:left}.gt span{flex:1}.gt .ch{transition:transform .3s}.gt.c .ch{transform:rotate(-90deg)}.sg{display:grid;grid-template-rows:1fr;transition:grid-template-rows .35s cubic-bezier(.2,.8,.2,1),opacity .3s}.sg.c{grid-template-rows:0fr;opacity:0}.sg>div{overflow:hidden;min-height:0}.sg .mi{margin-top:2px}
 .mi{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-radius:14px;padding:13px 14px;background:none;font-weight:500}
 .mi.on{color:#fff;background:linear-gradient(135deg,var(--pr),var(--pr2));box-shadow:0 6px 18px rgba(46,147,239,.45)}
 .dr-f{margin-top:auto;border-top:1px solid var(--bd);padding-top:14px;font-size:13px;color:var(--mu);word-break:break-all}
 .dr-f .btn{width:100%;margin-top:10px;color:var(--dg)}
 main{max-width:720px;margin:0 auto;padding:4px 12px 28px}
 .cd{padding:18px;margin-bottom:16px;animation:up .5s cubic-bezier(.2,.8,.2,1) both}
-.cd h2{margin:0;font-size:18px}
+.cd h2{margin:0;font-size:18px;display:flex;align-items:center;gap:8px}.cd h2 svg{color:var(--pr)}
 .ph{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pt{border:1.5px dashed var(--pr);border-radius:16px;padding:16px 8px;background:var(--in);font-weight:500;text-align:center;color:var(--pr)}
-.pt i{display:block;font-size:26px;font-style:normal;margin-bottom:2px}
+.pt svg{display:block;width:28px;height:28px;margin:0 auto 6px}
 .th{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .th img{width:86px;height:86px;object-fit:cover;border-radius:14px;border:1px solid var(--bd);cursor:zoom-in;transition:transform .2s;animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
 .th img:hover{transform:scale(1.05)}
 @keyframes pop{from{transform:scale(.4);opacity:0}}
 .th .w{position:relative}
 .th .x{position:absolute;top:-7px;right:-7px;width:26px;height:26px;border-radius:50%;border:0;background:var(--dg);color:#fff;cursor:pointer;z-index:2}
-.sr{position:relative;margin-top:12px}.sr span{position:absolute;left:14px;top:50%;transform:translateY(-50%)}.sr .in{padding-left:42px}
+.sr{position:relative;margin-top:12px}.sr span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mu);display:grid}.sr .in{padding-left:42px}
 .it{padding:16px 16px 16px 20px;margin-bottom:12px;position:relative;overflow:hidden;animation:up .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*60ms);transition:transform .2s,box-shadow .2s}
 .it::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--pr),var(--pr2))}
 .it:hover{transform:translateY(-2px)}
@@ -100,14 +107,14 @@ main{max-width:720px;margin:0 auto;padding:4px 12px 28px}
 
 <section id="au" class="hide">
 <div class="ac glass">
-<div class="logo">📘</div>
+<div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M4 20.5A1.5 1.5 0 0 1 5.5 19H19v1.5"/></svg></div>
 <h1>คู่มือการทำงาน</h1>
 <p class="s" id="at">เข้าสู่ระบบเพื่อใช้งาน</p>
 <label class="l" for="em">อีเมล</label>
 <input class="in" id="em" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
 <label class="l" for="pw">รหัสผ่าน</label>
-<div class="pw"><input class="in" id="pw" type="password" autocomplete="current-password" placeholder="อย่างน้อย 6 ตัวอักษร"><button type="button" id="eye" aria-label="แสดงรหัสผ่าน">👁️</button></div>
-<label class="ck"><input type="checkbox" id="rm" checked><span class="bx">✓</span>จดจำการเข้าสู่ระบบในเครื่องนี้</label>
+<div class="pw"><input class="in" id="pw" type="password" autocomplete="current-password" placeholder="อย่างน้อย 6 ตัวอักษร"><button type="button" id="eye" aria-label="แสดงรหัสผ่าน"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+<label class="ck"><input type="checkbox" id="rm" checked><span class="bx"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>จดจำการเข้าสู่ระบบในเครื่องนี้</label>
 <div class="er" id="er"></div>
 <button class="pri rp" id="go" type="button">เข้าสู่ระบบ</button>
 <button class="lk" id="sw" type="button">ยังไม่มีบัญชี? สมัครสมาชิก</button>
@@ -118,21 +125,21 @@ main{max-width:720px;margin:0 auto;padding:4px 12px 28px}
 <section id="ap" class="hide">
 <div id="ov"></div>
 <aside id="dr" class="glass">
-<div class="dh"><div class="logo">📘</div>คู่มือการทำงาน</div>
-<div class="gp">📘 คู่มือ</div>
-<button class="mi rp on" id="sub" type="button">📝 วิธีคีย์รายการ</button>
+<div class="dh"><div class="logo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M4 20.5A1.5 1.5 0 0 1 5.5 19H19v1.5"/></svg></div>คู่มือการทำงาน</div>
+<button class="gt rp" id="gt" type="button" aria-expanded="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M4 20.5A1.5 1.5 0 0 1 5.5 19H19v1.5"/></svg><span>คู่มือ</span><svg class="i ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="sg" id="sg"><div><button class="mi rp on" id="sub" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>วิธีคีย์รายการ</button></div></div>
 <div class="dr-f"><div id="ue"></div><button class="btn rp" id="lo" type="button">ออกจากระบบ</button></div>
 </aside>
-<header class="glass"><button class="ib rp" id="mb" type="button" aria-label="เมนู">☰</button><b>วิธีคีย์รายการ</b><div class="av" id="av"></div></header>
+<header class="glass"><button class="ib rp" id="mb" type="button" aria-label="เมนู"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h10"/></svg></button><b>วิธีคีย์รายการ</b><div class="av" id="av"></div></header>
 <main>
 <div class="cd glass">
-<h2>✨ บันทึกรายการใหม่</h2>
+<h2><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>บันทึกรายการใหม่</h2>
 <label class="l" for="tx">ธุรกรรม</label>
-<input class="in" id="tx" type="text" placeholder="เช่น รับสินค้าเข้าคลัง" autocomplete="off">
+<input class="in" id="tx" type="text" placeholder="เช่น ถอนเงิน" autocomplete="off">
 <label class="l">รูปภาพ</label>
 <div class="ph">
-<button class="pt rp" id="bg" type="button"><i>🖼️</i>คลังรูปภาพ</button>
-<button class="pt rp" id="bc" type="button"><i>📷</i>ถ่ายรูป</button>
+<button class="pt rp" id="bg" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.5"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></svg>คลังรูปภาพ</button>
+<button class="pt rp" id="bc" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>ถ่ายรูป</button>
 </div>
 <input type="file" id="fG" accept="image/*" multiple class="hide">
 <input type="file" id="fC" accept="image/*" capture="environment" class="hide">
@@ -142,8 +149,8 @@ main{max-width:720px;margin:0 auto;padding:4px 12px 28px}
 <button class="pri rp" id="sv" type="button">บันทึกข้อมูล</button>
 </div>
 <div class="cd glass" style="animation-delay:.1s">
-<h2>🗂️ รายการที่บันทึกไว้</h2>
-<div class="sr"><span>🔍</span><input class="in" id="q" type="search" placeholder="ค้นหาชื่อธุรกรรม"></div>
+<h2><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg>รายการที่บันทึกไว้</h2>
+<div class="sr"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></span><input class="in" id="q" type="search" placeholder="ค้นหาชื่อธุรกรรม"></div>
 </div>
 <div id="ls"></div>
 </main>
@@ -220,7 +227,8 @@ onAuthStateChanged(auth,u=>{
 
 /* ---------- Menu ---------- */
 function menu(o){$("dr").classList.toggle("on",o);$("ov").classList.toggle("on",o)}
-$("mb").onclick=()=>menu(true);$("ov").onclick=()=>menu(false);
+$("mb").onclick=()=>menu(true);
+$("gt").onclick=()=>{const c=$("sg").classList.toggle("c");$("gt").classList.toggle("c",c);$("gt").setAttribute("aria-expanded",String(!c))};$("ov").onclick=()=>menu(false);
 $("sub").onclick=()=>{setTimeout(()=>menu(false),180);scrollTo({top:0,behavior:"smooth"})};
 
 /* ---------- Photos ---------- */
@@ -239,7 +247,7 @@ function render(){
   const d=data.filter(e=>(e.name||"").toLowerCase().includes(k)).sort((a,b)=>ms(b)-ms(a));
   $("ls").innerHTML=d.length?d.map((e,i)=>{
     const t=e.createdAt&&e.createdAt.toDate?e.createdAt.toDate().toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"}):"กำลังบันทึก…";
-    return `<div class="it glass" style="--i:${Math.min(i,8)}"><div class="top"><div><h3>${esc(e.name)}</h3><div class="t">${t}</div></div><button class="dl rp" data-d="${e.id}" type="button" aria-label="ลบ">🗑️</button></div>`+
+    return `<div class="it glass" style="--i:${Math.min(i,8)}"><div class="top"><div><h3>${esc(e.name)}</h3><div class="t">${t}</div></div><button class="dl rp" data-d="${e.id}" type="button" aria-label="ลบ"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7"/></svg></button></div>`+
     (e.pics&&e.pics.length?`<div class="th">${e.pics.map(p=>`<img src="${p}" alt="">`).join("")}</div>`:"")+
     (e.note?`<p class="n">${esc(e.note)}</p>`:"")+`</div>`}).join(""):
     `<div class="em">${k?"ไม่พบธุรกรรมที่ค้นหา":"ยังไม่มีข้อมูลที่บันทึก"}</div>`;
@@ -252,7 +260,7 @@ $("sv").onclick=async()=>{
   const b=$("sv");b.disabled=true;b.innerHTML='<span class="sp"></span>กำลังบันทึก';
   try{
     await addDoc(col,{uid:user.uid,name:n,note:$("nt").value.trim(),pics:pics,createdAt:serverTimestamp()});
-    $("tx").value="";$("nt").value="";pics=[];drawPv();$("q").value="";toast("บันทึกเรียบร้อย ✓");
+    $("tx").value="";$("nt").value="";pics=[];drawPv();$("q").value="";toast("บันทึกเรียบร้อย");
   }catch(e){console.error(e);toast("บันทึกไม่สำเร็จ ตรวจสอบ Rules และอินเทอร์เน็ต")}
   b.disabled=false;b.textContent="บันทึกข้อมูล";
 };
