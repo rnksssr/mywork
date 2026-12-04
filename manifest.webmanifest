@@ -1,11 +1,11 @@
 {
-  "name": "คู่มือการทำงาน",
-  "short_name": "คู่มือ",
+  "name": "คู่มือการทำงาน FRO",
+  "short_name": "คู่มือ FRO",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
-  "background_color": "#eaf4ff",
-  "theme_color": "#62b0f2",
+  "background_color": "#edf2fa",
+  "theme_color": "#14336a",
   "icons": [
     {
       "src": "icon-192.png",
