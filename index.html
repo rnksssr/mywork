@@ -148,19 +148,19 @@ header .av{border:2px solid rgba(255,255,255,.4)}
 .r2{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;margin-top:6px}
 .r2 .pri{margin-top:0}
 
-header.glass{flex-wrap:wrap}
+header.glass{flex-wrap:wrap;row-gap:0;padding-bottom:8px}
 .hclk{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
-header .hclk{flex:0 0 100%;margin-top:2px;padding-top:9px;border-top:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.92)}
+header .hclk{flex:0 0 100%;margin-top:8px;padding-top:7px;line-height:1.3;border-top:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.92)}
 .hclk.lg{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(400px,calc(100% - 40px));padding:10px 16px;border-radius:14px;background:var(--glass);border:1px solid var(--bd);color:var(--tx)}
 #au{position:relative}
-.hclk .cd{overflow:hidden;text-overflow:ellipsis}
+.hclk .hdd{overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
 <div class="orb o1"></div><div class="orb o2"></div>
 
 <section id="au" class="hide">
-<div class="hclk lg"><span class="cd">—</span><span class="ct">--:--:--</span></div>
+<div class="hclk lg"><span class="hdd">—</span><span class="hdt">--:--:--</span></div>
 <div class="ac glass">
 <div class="lgb"><img src="logo-white.png" alt="Bangkok Bank"></div>
 <h1>คู่มือการทำงาน FRO</h1>
@@ -183,7 +183,7 @@ header .hclk{flex:0 0 100%;margin-top:2px;padding-top:9px;border-top:1px solid r
 <div class="sg" id="sg"><div><button class="mi rp on" id="sub" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M5 6.5A1.5 1.5 0 0 1 6.5 5H12l-5 5v6.5H6.5A1.5 1.5 0 0 1 5 15z"/><path d="M11.5 4.8H7A2.2 2.2 0 0 0 4.8 7v10A2.2 2.2 0 0 0 7 19.2h10a2.2 2.2 0 0 0 2.2-2.2v-4.5M17.4 4.6l2 2-7 7-2.7.7.7-2.7z"/></svg>วิธีคีย์รายการ</button></div></div>
 <div class="dr-f"><div class="hi"><div class="hw"><small>สวัสดี</small><b id="un"></b></div><button class="ib sm rp" id="en" type="button" aria-label="แก้ไขชื่อ"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M5 6.5A1.5 1.5 0 0 1 6.5 5H12l-5 5v6.5H6.5A1.5 1.5 0 0 1 5 15z"/><path d="M11.5 4.8H7A2.2 2.2 0 0 0 4.8 7v10A2.2 2.2 0 0 0 7 19.2h10a2.2 2.2 0 0 0 2.2-2.2v-4.5M17.4 4.6l2 2-7 7-2.7.7.7-2.7z"/></svg></button></div><button class="btn rp" id="lo" type="button">ออกจากระบบ</button></div>
 </aside>
-<header class="glass"><button class="ib rp" id="mb" type="button" aria-label="เมนู"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 8.5h15M4.5 15.5h9"/></svg></button><img class="lgo" src="logo-white.png" alt="Bangkok Bank"><div class="av" id="av"></div><div class="hclk"><span class="cd">—</span><span class="ct">--:--:--</span></div></header>
+<header class="glass"><button class="ib rp" id="mb" type="button" aria-label="เมนู"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 8.5h15M4.5 15.5h9"/></svg></button><img class="lgo" src="logo-white.png" alt="Bangkok Bank"><div class="av" id="av"></div><div class="hclk"><span class="hdd">—</span><span class="hdt">--:--:--</span></div></header>
 <main>
 <div class="crumb">คู่มือ / วิธีคีย์รายการ</div>
 <div class="tabs glass" id="tabs"><span class="ind"></span><button class="tb on rp" data-t="0" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle class="a" cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="8.5"/><path d="M12 8.2v7.6M8.2 12h7.6"/></svg><span>บันทึกรายการใหม่</span></button><button class="tb rp" data-t="1" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7h10M9.5 12h10M9.5 17h6.5"/><circle cx="5" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="5" cy="17" r="1.1" fill="currentColor" stroke="none"/></svg><span>รายการที่บันทึกไว้</span><em id="cn">0</em></button></div>
@@ -317,8 +317,8 @@ function tick(){
   const key=g.hour+g.minute+g.second;
   if(key===lastSec)return; lastSec=key;
   const t={};fT.formatToParts(now).forEach(p=>t[p.type]=p.value);
-  const tt=g.hour+":"+g.minute+":"+g.second;document.querySelectorAll(".ct").forEach(e=>e.textContent=tt);
-  const dd="วัน"+(t.weekday||"").replace(/^วัน/,"")+"ที่ "+Number(g.day)+" "+t.month+" "+g.year;document.querySelectorAll(".cd").forEach(e=>e.textContent=dd);
+  const tt=g.hour+":"+g.minute+":"+g.second;document.querySelectorAll(".hdt").forEach(e=>e.textContent=tt);
+  const dd="วัน"+(t.weekday||"").replace(/^วัน/,"")+"ที่ "+Number(g.day)+" "+t.month+" "+g.year;document.querySelectorAll(".hdd").forEach(e=>e.textContent=dd);
 }
 tick();setInterval(tick,250);
 
