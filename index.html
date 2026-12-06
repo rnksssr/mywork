@@ -42,7 +42,8 @@ label.l{display:block;font-weight:500;margin:14px 0 6px;font-size:14px;color:var
 .in{width:100%;padding:12px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--in);outline:0;transition:box-shadow .2s,border-color .2s}
 .in:focus{border-color:var(--pr);box-shadow:0 0 0 4px var(--bd),0 0 18px rgba(79,134,214,.35)}
 textarea.in{min-height:96px;resize:vertical}
-svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.logo svg{width:56%;height:56%;stroke-width:1.6}.bx svg{width:14px;height:14px;stroke-width:3}.ib svg{width:22px;height:22px}.dl svg{width:20px;height:20px}
+svg.i .a{fill:currentColor;fill-opacity:.14;stroke:none}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}.logo svg{width:56%;height:56%;stroke-width:1.6}.bx svg{width:14px;height:14px;stroke-width:3}.ib svg{width:22px;height:22px}.dl svg{width:20px;height:20px}
 /* auth */
 #au{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
 .ac{width:100%;max-width:400px;padding:28px 22px;animation:up .6s cubic-bezier(.2,.8,.2,1)}
@@ -130,16 +131,14 @@ header .av{border:2px solid rgba(255,255,255,.4)}
 <div class="ac glass">
 <div class="lgb"><img src="logo-white.png" alt="Bangkok Bank"></div>
 <h1>คู่มือการทำงาน FRO</h1>
-<p class="s" id="at">เข้าสู่ระบบเพื่อใช้งาน</p>
 <label class="l" for="em">อีเมล</label>
 <input class="in" id="em" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
 <label class="l" for="pw">รหัสผ่าน</label>
-<div class="pw"><input class="in" id="pw" type="password" autocomplete="current-password" placeholder="อย่างน้อย 6 ตัวอักษร"><button type="button" id="eye" aria-label="แสดงรหัสผ่าน"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-<label class="ck"><input type="checkbox" id="rm" checked><span class="bx"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>จดจำการเข้าสู่ระบบในเครื่องนี้</label>
+<div class="pw"><input class="in" id="pw" type="password" autocomplete="current-password" placeholder="อย่างน้อย 6 ตัวอักษร"><button type="button" id="eye" aria-label="แสดงรหัสผ่าน"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.8 12S6 6 12 6s9.2 6 9.2 6-3.2 6-9.2 6S2.8 12 2.8 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button></div>
+<label class="ck"><input type="checkbox" id="rm" checked><span class="bx"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.8l4.2 4.2 8.8-9"/></svg></span>จดจำการเข้าสู่ระบบในเครื่องนี้</label>
 <div class="er" id="er"></div>
 <button class="pri rp" id="go" type="button">เข้าสู่ระบบ</button>
-<button class="lk" id="sw" type="button">ยังไม่มีบัญชี? สมัครสมาชิก</button>
-<button class="lk hide" id="fg" type="button" style="margin-top:4px">ลืมรหัสผ่าน?</button>
+<button class="lk" id="fg" type="button" style="margin-top:14px">ลืมรหัสผ่าน?</button>
 </div>
 </section>
 
@@ -147,22 +146,22 @@ header .av{border:2px solid rgba(255,255,255,.4)}
 <div id="ov"></div>
 <aside id="dr" class="glass">
 <div class="dh"><img src="logo-white.png" alt="Bangkok Bank"><span>คู่มือการทำงาน FRO</span></div>
-<button class="gt rp" id="gt" type="button" aria-expanded="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M4 20.5A1.5 1.5 0 0 1 5.5 19H19v1.5"/></svg><span>คู่มือ</span><svg class="i ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-<div class="sg" id="sg"><div><button class="mi rp on" id="sub" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>วิธีคีย์รายการ</button></div></div>
+<button class="gt rp" id="gt" type="button" aria-expanded="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M12 6.8C10.4 5.5 8.2 5 5 5.2v12.6c3.2-.2 5.4.3 7 1.6z"/><path d="M12 6.8C10.4 5.5 8.2 5 5 5.2v12.6c3.2-.2 5.4.3 7 1.6 1.6-1.3 3.8-1.8 7-1.6V5.2c-3.2-.2-5.4.3-7 1.6zM12 6.8v12.6"/></svg><span>คู่มือ</span><svg class="i ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="sg" id="sg"><div><button class="mi rp on" id="sub" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M5 6.5A1.5 1.5 0 0 1 6.5 5H12l-5 5v6.5H6.5A1.5 1.5 0 0 1 5 15z"/><path d="M11.5 4.8H7A2.2 2.2 0 0 0 4.8 7v10A2.2 2.2 0 0 0 7 19.2h10a2.2 2.2 0 0 0 2.2-2.2v-4.5M17.4 4.6l2 2-7 7-2.7.7.7-2.7z"/></svg>วิธีคีย์รายการ</button></div></div>
 <div class="dr-f"><div id="ue"></div><button class="btn rp" id="lo" type="button">ออกจากระบบ</button></div>
 </aside>
-<header class="glass"><button class="ib rp" id="mb" type="button" aria-label="เมนู"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h10"/></svg></button><img class="lgo" src="logo-white.png" alt="Bangkok Bank"><div class="av" id="av"></div></header>
+<header class="glass"><button class="ib rp" id="mb" type="button" aria-label="เมนู"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 8.5h15M4.5 15.5h9"/></svg></button><img class="lgo" src="logo-white.png" alt="Bangkok Bank"><div class="av" id="av"></div></header>
 <main>
 <div class="crumb">คู่มือ / วิธีคีย์รายการ</div>
-<div class="tabs glass" id="tabs"><span class="ind"></span><button class="tb on rp" data-t="0" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>บันทึกรายการใหม่</span></button><button class="tb rp" data-t="1" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg><span>รายการที่บันทึกไว้</span><em id="cn">0</em></button></div>
+<div class="tabs glass" id="tabs"><span class="ind"></span><button class="tb on rp" data-t="0" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle class="a" cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="8.5"/><path d="M12 8.2v7.6M8.2 12h7.6"/></svg><span>บันทึกรายการใหม่</span></button><button class="tb rp" data-t="1" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7h10M9.5 12h10M9.5 17h6.5"/><circle cx="5" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="5" cy="17" r="1.1" fill="currentColor" stroke="none"/></svg><span>รายการที่บันทึกไว้</span><em id="cn">0</em></button></div>
 <div class="pn on" id="p0">
 <div class="cd glass">
 <label class="l" for="tx">ธุรกรรม</label>
 <input class="in" id="tx" type="text" placeholder="เช่น ถอนเงิน" autocomplete="off">
 <label class="l">รูปภาพ</label>
 <div class="ph">
-<button class="pt rp" id="bg" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.5"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></svg>คลังรูปภาพ</button>
-<button class="pt rp" id="bc" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>ถ่ายรูป</button>
+<button class="pt rp" id="bg" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect class="a" x="3.5" y="4.5" width="17" height="15" rx="3.5"/><rect x="3.5" y="4.5" width="17" height="15" rx="3.5"/><circle cx="9" cy="9.7" r="1.4"/><path d="M4 16.5l4.6-4 3.9 3.3 2.7-2.3 5.3 4.4"/></svg>คลังรูปภาพ</button>
+<button class="pt rp" id="bc" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M3.5 9.5A2 2 0 0 1 5.5 7.5h2L9 5.5h6l1.5 2h2a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 9.5A2 2 0 0 1 5.5 7.5h2L9 5.5h6l1.5 2h2a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.3"/></svg>ถ่ายรูป</button>
 </div>
 <input type="file" id="fG" accept="image/*" multiple class="hide">
 <input type="file" id="fC" accept="image/*" capture="environment" class="hide">
@@ -174,7 +173,7 @@ header .av{border:2px solid rgba(255,255,255,.4)}
 </div>
 <div class="pn" id="p1">
 <div class="cd glass">
-<div class="sr"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></span><input class="in" id="q" type="search" placeholder="ค้นหาชื่อธุรกรรม"></div>
+<div class="sr"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.6 15.6l4.4 4.4"/></svg></span><input class="in" id="q" type="search" placeholder="ค้นหาชื่อธุรกรรม"></div>
 </div>
 <div id="ls"></div>
 </div>
@@ -185,7 +184,7 @@ header .av{border:2px solid rgba(255,255,255,.4)}
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, setPersistence, browserLocalPersistence, browserSessionPersistence, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, setPersistence, browserLocalPersistence, browserSessionPersistence, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const app = initializeApp({
@@ -199,7 +198,7 @@ const app = initializeApp({
 const auth = getAuth(app), db = getFirestore(app), col = collection(db, "keying_guides");
 const $ = i => document.getElementById(i);
 const MAX_PICS = 5, MAX_BYTES = 900000;
-let pics = [], data = [], unsub = null, user = null, reg = false;
+let pics = [], data = [], unsub = null, user = null;
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function toast(m){const t=$("ts");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2600)}
@@ -212,9 +211,7 @@ document.addEventListener("pointerdown",e=>{
 });
 
 /* ---------- Auth ---------- */
-const errMap={"auth/invalid-credential":"อีเมลหรือรหัสผ่านไม่ถูกต้อง","auth/invalid-email":"รูปแบบอีเมลไม่ถูกต้อง","auth/email-already-in-use":"อีเมลนี้ถูกใช้สมัครแล้ว","auth/weak-password":"รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร","auth/too-many-requests":"ลองมากเกินไป กรุณารอสักครู่","auth/network-request-failed":"เชื่อมต่ออินเทอร์เน็ตไม่ได้","auth/operation-not-allowed":"ยังไม่ได้เปิดใช้ล็อกอินด้วยอีเมลใน Firebase","auth/missing-password":"กรุณากรอกรหัสผ่าน"};
-function mode(r){reg=r;$("at").textContent=r?"สร้างบัญชีใหม่":"เข้าสู่ระบบเพื่อใช้งาน";$("go").textContent=r?"สมัครสมาชิก":"เข้าสู่ระบบ";$("sw").textContent=r?"มีบัญชีแล้ว? เข้าสู่ระบบ":"ยังไม่มีบัญชี? สมัครสมาชิก";$("fg").classList.toggle("hide",r);$("pw").autocomplete=r?"new-password":"current-password";$("er").textContent=""}
-$("sw").onclick=()=>mode(!reg);
+const errMap={"auth/invalid-credential":"อีเมลหรือรหัสผ่านไม่ถูกต้อง","auth/invalid-email":"รูปแบบอีเมลไม่ถูกต้อง","auth/user-disabled":"บัญชีนี้ถูกปิดการใช้งาน","auth/user-not-found":"อีเมลนี้ไม่ได้รับอนุญาตให้ใช้งาน","auth/too-many-requests":"ลองมากเกินไป กรุณารอสักครู่","auth/network-request-failed":"เชื่อมต่ออินเทอร์เน็ตไม่ได้","auth/operation-not-allowed":"ยังไม่ได้เปิดใช้ล็อกอินด้วยอีเมลใน Firebase","auth/missing-password":"กรุณากรอกรหัสผ่าน"};
 $("eye").onclick=()=>{const p=$("pw");p.type=p.type==="password"?"text":"password"};
 $("go").onclick=async()=>{
   const e=$("em").value.trim(), p=$("pw").value, b=$("go"), old=b.textContent;
@@ -223,7 +220,7 @@ $("go").onclick=async()=>{
   b.disabled=true; b.innerHTML='<span class="sp"></span>กรุณารอสักครู่';
   try{
     await setPersistence(auth,$("rm").checked?browserLocalPersistence:browserSessionPersistence);
-    reg?await createUserWithEmailAndPassword(auth,e,p):await signInWithEmailAndPassword(auth,e,p);
+    await signInWithEmailAndPassword(auth,e,p);
   }catch(x){$("er").textContent=errMap[x.code]||("เกิดข้อผิดพลาด: "+x.code)}
   b.disabled=false; b.textContent=old;
 };
@@ -274,7 +271,7 @@ function render(){$("cn").textContent=data.length;
   const d=data.filter(e=>(e.name||"").toLowerCase().includes(k)).sort((a,b)=>ms(b)-ms(a));
   $("ls").innerHTML=d.length?d.map((e,i)=>{
     const t=e.createdAt&&e.createdAt.toDate?e.createdAt.toDate().toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"}):"กำลังบันทึก…";
-    return `<div class="it glass" style="--i:${Math.min(i,8)}"><div class="top"><div><h3>${esc(e.name)}</h3><div class="t">${t}</div></div><button class="dl rp" data-d="${e.id}" type="button" aria-label="ลบ"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7"/></svg></button></div>`+
+    return `<div class="it glass" style="--i:${Math.min(i,8)}"><div class="top"><div><h3>${esc(e.name)}</h3><div class="t">${t}</div></div><button class="dl rp" data-d="${e.id}" type="button" aria-label="ลบ"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M6.8 7.5h10.4l-.8 11a1.5 1.5 0 0 1-1.5 1.4H9.1a1.5 1.5 0 0 1-1.5-1.4z"/><path d="M4.5 7.5h15M9.5 7.5V5.2h5v2.3M6.8 7.5l.8 11a1.5 1.5 0 0 0 1.5 1.4h5.8a1.5 1.5 0 0 0 1.5-1.4l.8-11M10 11.5v4.5M14 11.5v4.5"/></svg></button></div>`+
     (e.pics&&e.pics.length?`<div class="th">${e.pics.map(p=>`<img src="${p}" alt="">`).join("")}</div>`:"")+
     (e.note?`<p class="n">${esc(e.note)}</p>`:"")+`</div>`}).join(""):
     `<div class="em">${k?"ไม่พบธุรกรรมที่ค้นหา":"ยังไม่มีข้อมูลที่บันทึก"}</div>`;
