@@ -122,6 +122,31 @@ header .av{border:2px solid rgba(255,255,255,.4)}
 .pn{display:none}.pn.on{display:block;animation:up .45s cubic-bezier(.2,.8,.2,1)}
 .cd .sr{margin-top:0}
 @media (prefers-color-scheme:dark){body::before{background:radial-gradient(120% 60% at 50% 0%,#12274a 0%,rgba(18,39,74,0) 70%),linear-gradient(180deg,#0a1527 0%,#08111f 100%)}.orb{opacity:.12}}
+
+.dr-f{word-break:normal}
+.hi{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hw{min-width:0}
+.hw small{display:block;font-size:12px;color:var(--mu)}
+.hw b{display:block;font-size:17px;font-weight:600;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib.sm{width:38px;height:38px;border-radius:12px;color:var(--pr);background:var(--in);border:1px solid var(--bd);flex:none}
+.ib.sm svg{width:19px;height:19px}
+.clk{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;margin-bottom:12px;border-radius:18px;animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+.cl-d{min-width:0}
+.cl-d small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mu);letter-spacing:.2px}
+.cl-d small::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--pr2);box-shadow:0 0 0 0 var(--pr2);animation:pls 2s infinite}
+@keyframes pls{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.cl-d div{font-size:14px;font-weight:500;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl-t{text-align:right;flex:none;font-variant-numeric:tabular-nums;line-height:1.1}
+.cl-t b{font-size:27px;font-weight:600;letter-spacing:.5px;color:var(--pr)}
+.cl-t b i{font-style:normal;font-size:17px;font-weight:500;color:var(--pr2);margin-left:2px}
+.md{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:20px;background:rgba(5,15,30,.5);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s}
+.md.on{opacity:1;pointer-events:auto}
+.mc{width:100%;max-width:360px;padding:22px 20px;background:var(--bg);transform:translateY(16px) scale(.97);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.md.on .mc{transform:none}
+.mc h2{margin:0;font-size:18px}
+.mc p{margin:4px 0 0;font-size:13px;color:var(--mu)}
+.r2{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;margin-top:6px}
+.r2 .pri{margin-top:0}
 </style>
 </head>
 <body>
@@ -148,10 +173,11 @@ header .av{border:2px solid rgba(255,255,255,.4)}
 <div class="dh"><img src="logo-white.png" alt="Bangkok Bank"><span>คู่มือการทำงาน FRO</span></div>
 <button class="gt rp" id="gt" type="button" aria-expanded="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M12 6.8C10.4 5.5 8.2 5 5 5.2v12.6c3.2-.2 5.4.3 7 1.6z"/><path d="M12 6.8C10.4 5.5 8.2 5 5 5.2v12.6c3.2-.2 5.4.3 7 1.6 1.6-1.3 3.8-1.8 7-1.6V5.2c-3.2-.2-5.4.3-7 1.6zM12 6.8v12.6"/></svg><span>คู่มือ</span><svg class="i ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 <div class="sg" id="sg"><div><button class="mi rp on" id="sub" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M5 6.5A1.5 1.5 0 0 1 6.5 5H12l-5 5v6.5H6.5A1.5 1.5 0 0 1 5 15z"/><path d="M11.5 4.8H7A2.2 2.2 0 0 0 4.8 7v10A2.2 2.2 0 0 0 7 19.2h10a2.2 2.2 0 0 0 2.2-2.2v-4.5M17.4 4.6l2 2-7 7-2.7.7.7-2.7z"/></svg>วิธีคีย์รายการ</button></div></div>
-<div class="dr-f"><div id="ue"></div><button class="btn rp" id="lo" type="button">ออกจากระบบ</button></div>
+<div class="dr-f"><div class="hi"><div class="hw"><small>สวัสดี</small><b id="un"></b></div><button class="ib sm rp" id="en" type="button" aria-label="แก้ไขชื่อ"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M5 6.5A1.5 1.5 0 0 1 6.5 5H12l-5 5v6.5H6.5A1.5 1.5 0 0 1 5 15z"/><path d="M11.5 4.8H7A2.2 2.2 0 0 0 4.8 7v10A2.2 2.2 0 0 0 7 19.2h10a2.2 2.2 0 0 0 2.2-2.2v-4.5M17.4 4.6l2 2-7 7-2.7.7.7-2.7z"/></svg></button></div><button class="btn rp" id="lo" type="button">ออกจากระบบ</button></div>
 </aside>
 <header class="glass"><button class="ib rp" id="mb" type="button" aria-label="เมนู"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 8.5h15M4.5 15.5h9"/></svg></button><img class="lgo" src="logo-white.png" alt="Bangkok Bank"><div class="av" id="av"></div></header>
 <main>
+<div class="clk glass"><div class="cl-d"><small>เวลาประเทศไทย · GMT+7</small><div id="cd">—</div></div><div class="cl-t"><b id="ct">--:--<i>:--</i></b></div></div>
 <div class="crumb">คู่มือ / วิธีคีย์รายการ</div>
 <div class="tabs glass" id="tabs"><span class="ind"></span><button class="tb on rp" data-t="0" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle class="a" cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="8.5"/><path d="M12 8.2v7.6M8.2 12h7.6"/></svg><span>บันทึกรายการใหม่</span></button><button class="tb rp" data-t="1" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7h10M9.5 12h10M9.5 17h6.5"/><circle cx="5" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="5" cy="17" r="1.1" fill="currentColor" stroke="none"/></svg><span>รายการที่บันทึกไว้</span><em id="cn">0</em></button></div>
 <div class="pn on" id="p0">
@@ -180,11 +206,18 @@ header .av{border:2px solid rgba(255,255,255,.4)}
 </main>
 </section>
 <div id="lb"><img alt=""></div>
+<div class="md" id="nm"><div class="mc glass">
+<h2>ตั้งชื่อผู้ใช้</h2><p>ชื่อนี้จะใช้แสดงในคำทักทาย</p>
+<label class="l" for="ni">ชื่อ (Username)</label>
+<input class="in" id="ni" type="text" maxlength="30" autocomplete="nickname" placeholder="เช่น ไอซ์">
+<div class="er" id="ne"></div>
+<div class="r2"><button class="btn rp" id="nc" type="button">ยกเลิก</button><button class="pri rp" id="ns" type="button">บันทึก</button></div>
+</div></div>
 <div id="ts"></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, setPersistence, browserLocalPersistence, browserSessionPersistence, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, updateProfile, setPersistence, browserLocalPersistence, browserSessionPersistence, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const app = initializeApp({
@@ -236,7 +269,7 @@ onAuthStateChanged(auth,u=>{
   user=u;
   if(u){
     $("au").classList.add("hide");$("ap").classList.remove("hide");
-    $("ue").textContent=u.email;$("av").textContent=(u.email||"?")[0];
+    showName();if(!u.displayName)setTimeout(()=>openNm(false),500);
     unsub&&unsub();
     unsub=onSnapshot(query(col,where("uid","==",u.uid)),
       s=>{data=s.docs.map(d=>({id:d.id,...d.data()}));render()},
@@ -246,6 +279,41 @@ onAuthStateChanged(auth,u=>{
     $("ap").classList.add("hide");$("au").classList.remove("hide");$("pw").value="";
   }
 });
+
+
+/* ---------- Username ---------- */
+const nameOf=u=>(u&&(u.displayName||(u.email||"").split("@")[0]))||"";
+function showName(){const n=nameOf(auth.currentUser||user);$("un").textContent=n;$("av").textContent=(n||"?").trim().charAt(0)}
+function openNm(){const i=$("ni");i.value=(auth.currentUser&&auth.currentUser.displayName)||"";$("ne").textContent="";$("nm").classList.add("on");setTimeout(()=>i.focus(),250)}
+function closeNm(){$("nm").classList.remove("on");$("ni").blur()}
+$("en").onclick=()=>{menu(false);setTimeout(openNm,200)};
+$("nc").onclick=closeNm;
+$("nm").onclick=e=>{if(e.target===$("nm"))closeNm()};
+$("ni").onkeydown=e=>{if(e.key==="Enter")$("ns").click()};
+$("ns").onclick=async()=>{
+  const n=$("ni").value.trim();
+  if(!n){$("ne").textContent="กรุณากรอกชื่อ";return}
+  const b=$("ns");b.disabled=true;b.innerHTML='<span class="sp"></span>กำลังบันทึก';
+  try{await updateProfile(auth.currentUser,{displayName:n});showName();closeNm();toast("บันทึกชื่อแล้ว")}
+  catch(e){console.error(e);$("ne").textContent="บันทึกชื่อไม่สำเร็จ ลองใหม่อีกครั้ง"}
+  b.disabled=false;b.textContent="บันทึก";
+};
+
+/* ---------- Clock (Asia/Bangkok, 24h) ---------- */
+const TZ="Asia/Bangkok";
+const fN=new Intl.DateTimeFormat("en-GB",{timeZone:TZ,year:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+const fT=new Intl.DateTimeFormat("th-TH-u-ca-gregory",{timeZone:TZ,weekday:"long",month:"long"});
+let lastSec="";
+function tick(){
+  const now=new Date(),g={};
+  fN.formatToParts(now).forEach(p=>g[p.type]=p.value);
+  const key=g.hour+g.minute+g.second;
+  if(key===lastSec)return; lastSec=key;
+  const t={};fT.formatToParts(now).forEach(p=>t[p.type]=p.value);
+  $("ct").innerHTML=g.hour+":"+g.minute+"<i>:"+g.second+"</i>";
+  $("cd").textContent="วัน"+(t.weekday||"").replace(/^วัน/,"")+"ที่ "+Number(g.day)+" "+t.month+" "+g.year;
+}
+tick();setInterval(tick,250);
 
 /* ---------- Menu ---------- */
 function menu(o){$("dr").classList.toggle("on",o);$("ov").classList.toggle("on",o)}
