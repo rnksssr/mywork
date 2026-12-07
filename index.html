@@ -156,13 +156,14 @@ header .hclk{flex:0 0 100%;margin-top:8px;padding-top:7px;line-height:1.3;border
 .hclk .hdd{overflow:hidden;text-overflow:ellipsis}
 
 /* pinned layout: header + tabs stay fixed, only the content scrolls */
-body.inapp{overflow:hidden;padding:0;height:100vh;height:100dvh}
-#ap{display:flex;flex-direction:column;height:100vh;height:100dvh;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);overflow:hidden}
+body.inapp{position:fixed;inset:0;width:100%;min-height:0;height:auto;overflow:hidden;padding:0}
+#ap{display:flex;flex-direction:column;height:100%;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);overflow:hidden}
 #ap.hide{display:none}
 #ap header{position:relative;top:auto;flex:none}
 #ap main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;padding:2px 12px 0}
 #ap .crumb,#ap .tabs{flex:none}
-.pnw{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:2px 2px calc(28px + env(safe-area-inset-bottom,0px));margin:0 -2px}
+.pnw{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:2px 2px calc(28px + env(safe-area-inset-bottom,0px));margin:0 -2px}
+.pnw>.pn.on{min-height:calc(100% + 1px)}
 </style>
 </head>
 <body>
