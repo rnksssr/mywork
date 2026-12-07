@@ -154,6 +154,15 @@ header .hclk{flex:0 0 100%;margin-top:8px;padding-top:7px;line-height:1.3;border
 .hclk.lg{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(400px,calc(100% - 40px));padding:10px 16px;border-radius:14px;background:var(--glass);border:1px solid var(--bd);color:var(--tx)}
 #au{position:relative}
 .hclk .hdd{overflow:hidden;text-overflow:ellipsis}
+
+/* pinned layout: header + tabs stay fixed, only the content scrolls */
+body.inapp{overflow:hidden;padding:0;height:100vh;height:100dvh}
+#ap{display:flex;flex-direction:column;height:100vh;height:100dvh;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);overflow:hidden}
+#ap.hide{display:none}
+#ap header{position:relative;top:auto;flex:none}
+#ap main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;padding:2px 12px 0}
+#ap .crumb,#ap .tabs{flex:none}
+.pnw{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:2px 2px calc(28px + env(safe-area-inset-bottom,0px));margin:0 -2px}
 </style>
 </head>
 <body>
@@ -187,6 +196,7 @@ header .hclk{flex:0 0 100%;margin-top:8px;padding-top:7px;line-height:1.3;border
 <main>
 <div class="crumb">คู่มือ / วิธีคีย์รายการ</div>
 <div class="tabs glass" id="tabs"><span class="ind"></span><button class="tb on rp" data-t="0" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle class="a" cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="8.5"/><path d="M12 8.2v7.6M8.2 12h7.6"/></svg><span>บันทึกรายการใหม่</span></button><button class="tb rp" data-t="1" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7h10M9.5 12h10M9.5 17h6.5"/><circle cx="5" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="5" cy="17" r="1.1" fill="currentColor" stroke="none"/></svg><span>รายการที่บันทึกไว้</span><em id="cn">0</em></button></div>
+<div class="pnw" id="pnw">
 <div class="pn on" id="p0">
 <div class="cd glass">
 <label class="l" for="tx">ธุรกรรม</label>
@@ -209,6 +219,7 @@ header .hclk{flex:0 0 100%;margin-top:8px;padding-top:7px;line-height:1.3;border
 <div class="sr"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.6 15.6l4.4 4.4"/></svg></span><input class="in" id="q" type="search" placeholder="ค้นหาชื่อธุรกรรม"></div>
 </div>
 <div id="ls"></div>
+</div>
 </div>
 </main>
 </section>
@@ -275,7 +286,7 @@ $("lo").onclick=()=>{menu(false);signOut(auth)};
 onAuthStateChanged(auth,u=>{
   user=u;
   if(u){
-    $("au").classList.add("hide");$("ap").classList.remove("hide");
+    $("au").classList.add("hide");$("ap").classList.remove("hide");document.body.classList.add("inapp");scrollTo(0,0);$("pnw").scrollTop=0;
     showName();if(!u.displayName)setTimeout(()=>openNm(false),500);
     unsub&&unsub();
     unsub=onSnapshot(query(col,where("uid","==",u.uid)),
@@ -283,7 +294,7 @@ onAuthStateChanged(auth,u=>{
       e=>{console.error(e);$("ls").innerHTML='<div class="em">โหลดข้อมูลไม่สำเร็จ ตรวจสอบ Firestore Rules</div>'});
   }else{
     unsub&&unsub();unsub=null;data=[];
-    $("ap").classList.add("hide");$("au").classList.remove("hide");$("pw").value="";
+    $("ap").classList.add("hide");$("au").classList.remove("hide");document.body.classList.remove("inapp");scrollTo(0,0);$("pw").value="";
   }
 });
 
@@ -325,10 +336,10 @@ tick();setInterval(tick,250);
 /* ---------- Menu ---------- */
 function menu(o){$("dr").classList.toggle("on",o);$("ov").classList.toggle("on",o)}
 $("mb").onclick=()=>menu(true);
-function tab(n){$("tabs").classList.toggle("t1",n===1);document.querySelectorAll(".tb").forEach((b,i)=>b.classList.toggle("on",i===n));$("p0").classList.toggle("on",n===0);$("p1").classList.toggle("on",n===1);if(n===1)render()}
+function tab(n){$("pnw").scrollTop=0;$("tabs").classList.toggle("t1",n===1);document.querySelectorAll(".tb").forEach((b,i)=>b.classList.toggle("on",i===n));$("p0").classList.toggle("on",n===0);$("p1").classList.toggle("on",n===1);if(n===1)render()}
 document.querySelectorAll(".tb").forEach(b=>b.onclick=()=>tab(+b.dataset.t));
 $("gt").onclick=()=>{const c=$("sg").classList.toggle("c");$("gt").classList.toggle("c",c);$("gt").setAttribute("aria-expanded",String(!c))};$("ov").onclick=()=>menu(false);
-$("sub").onclick=()=>{setTimeout(()=>menu(false),180);scrollTo({top:0,behavior:"smooth"})};
+$("sub").onclick=()=>{setTimeout(()=>menu(false),180);$("pnw").scrollTo({top:0,behavior:"smooth"})};
 
 /* ---------- Photos ---------- */
 function shrink(f){return new Promise(res=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.6))};im.onerror=()=>res(null);im.src=fr.result};fr.readAsDataURL(f)})}
