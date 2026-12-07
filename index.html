@@ -168,7 +168,8 @@ body.inapp{overflow:hidden;padding:0;height:100vh;height:100dvh}
 <body>
 <div class="orb o1"></div><div class="orb o2"></div>
 
-<section id="au" class="hide">
+<section id="au" class="hide"></section>
+<template id="tpl-au">
 <div class="hclk lg"><span class="hdd">—</span><span class="hdt">--:--:--</span></div>
 <div class="ac glass">
 <div class="lgb"><img src="logo-white.png" alt="Bangkok Bank"></div>
@@ -182,7 +183,7 @@ body.inapp{overflow:hidden;padding:0;height:100vh;height:100dvh}
 <button class="pri rp" id="go" type="button">เข้าสู่ระบบ</button>
 <button class="lk" id="fg" type="button" style="margin-top:14px">ลืมรหัสผ่าน?</button>
 </div>
-</section>
+</template>
 
 <section id="ap" class="hide">
 <div id="ov"></div>
@@ -263,6 +264,7 @@ document.addEventListener("pointerdown",e=>{
 
 /* ---------- Auth ---------- */
 const errMap={"auth/invalid-credential":"อีเมลหรือรหัสผ่านไม่ถูกต้อง","auth/invalid-email":"รูปแบบอีเมลไม่ถูกต้อง","auth/user-disabled":"บัญชีนี้ถูกปิดการใช้งาน","auth/user-not-found":"อีเมลนี้ไม่ได้รับอนุญาตให้ใช้งาน","auth/too-many-requests":"ลองมากเกินไป กรุณารอสักครู่","auth/network-request-failed":"เชื่อมต่ออินเทอร์เน็ตไม่ได้","auth/operation-not-allowed":"ยังไม่ได้เปิดใช้ล็อกอินด้วยอีเมลใน Firebase","auth/missing-password":"กรุณากรอกรหัสผ่าน"};
+function bindLogin(){
 $("eye").onclick=()=>{const p=$("pw");p.type=p.type==="password"?"text":"password"};
 $("go").onclick=async()=>{
   const e=$("em").value.trim(), p=$("pw").value, b=$("go"), old=b.textContent;
@@ -281,12 +283,19 @@ $("fg").onclick=async()=>{
   if(!e){$("er").textContent="กรอกอีเมลก่อน แล้วกดลืมรหัสผ่านอีกครั้ง";return}
   try{await sendPasswordResetEmail(auth,e);toast("ส่งลิงก์รีเซ็ตรหัสผ่านไปที่อีเมลแล้ว")}catch(x){$("er").textContent=errMap[x.code]||"ส่งอีเมลไม่สำเร็จ"}
 };
+}
+function mountLogin(){
+  const au=$("au");
+  if(!au.firstElementChild){au.appendChild($("tpl-au").content.cloneNode(true));bindLogin();lastSec="";tick()}
+  au.classList.remove("hide");
+}
+function unmountLogin(){const au=$("au");au.classList.add("hide");au.innerHTML=""}
 $("lo").onclick=()=>{menu(false);signOut(auth)};
 
 onAuthStateChanged(auth,u=>{
   user=u;
   if(u){
-    $("au").classList.add("hide");$("ap").classList.remove("hide");document.body.classList.add("inapp");scrollTo(0,0);$("pnw").scrollTop=0;
+    unmountLogin();$("ap").classList.remove("hide");document.body.classList.add("inapp");scrollTo(0,0);$("pnw").scrollTop=0;
     showName();if(!u.displayName)setTimeout(()=>openNm(false),500);
     unsub&&unsub();
     unsub=onSnapshot(query(col,where("uid","==",u.uid)),
@@ -294,7 +303,7 @@ onAuthStateChanged(auth,u=>{
       e=>{console.error(e);$("ls").innerHTML='<div class="em">โหลดข้อมูลไม่สำเร็จ ตรวจสอบ Firestore Rules</div>'});
   }else{
     unsub&&unsub();unsub=null;data=[];
-    $("ap").classList.add("hide");$("au").classList.remove("hide");document.body.classList.remove("inapp");scrollTo(0,0);$("pw").value="";
+    $("ap").classList.add("hide");document.body.classList.remove("inapp");scrollTo(0,0);mountLogin();
   }
 });
 
